@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Simple Weather App</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #74ebd5, #9face6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .weather-box {
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 10px;
+            width: 320px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        input {
+            width: 90%;
+            padding: 8px;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 8px 15px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        .result {
+            margin-top: 15px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="weather-box">
+    <h2>Weather App 🌦️</h2>
+
+    <input type="text" id="city" placeholder="Enter city name">
+    <br>
+    <button onclick="getWeather()">Get Weather</button>
+
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+function getWeather() {
+    const city = document.getElementById("city").value.trim();
+    const result = document.getElementById("result");
+
+    if (city === "") {
+        result.innerHTML = "Please enter a city name ❗";
+        return;
+    }
+
+    // 🔑 PUT YOUR NEW API KEY HERE
+    const apiKey = "88bfe5f8cc29a13cbca438b08c2cf56d";
+
+    const url = "https://api.openweathermap.org/data/2.5/weather?q="
+              + encodeURIComponent(city)
+              + "&appid=" + apiKey
+              + "&units=metric";
+
+    result.innerHTML = "Loading... ⏳";
+
+    fetch(url)
+        .then(response => response.json())
+        .then(data => {
+
+            if (data.cod !== 200) {
+                result.innerHTML = "Error: " + data.message + " ❌";
+                return;
+            }
+
+            result.innerHTML = `
+                <h3>${data.name}</h3>
+                <p>🌡️ Temperature: ${data.main.temp} °C</p>
+                <p>☁️ Weather: ${data.weather[0].description}</p>
+                <p>💧 Humidity: ${data.main.humidity}%</p>
+            `;
+        })
+        .catch(() => {
+            result.innerHTML = "Network error ❌";
+        });
+}
+</script>
+
+</body>
+</html>
